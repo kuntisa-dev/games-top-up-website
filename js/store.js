@@ -2,18 +2,16 @@
  * Tiny reactive store backed by localStorage. No external deps.
  *
  * The store holds:
- *  - cart    : array of line items
  *  - orders  : history of completed orders
  *  - theme   : "dark" | "light"
  *  - lastCheckout : pending order being checked out
  */
 
-import { uid } from "./utils/id.js";
+import { txnId, uid } from "./utils/id.js";
 
 const KEY = "topup-website:v1";
 
 const DEFAULT_STATE = {
-  cart: [],
   orders: [],
   theme: "dark",
   lastCheckout: null,
@@ -23,7 +21,8 @@ function load() {
   try {
     const raw = localStorage.getItem(KEY);
     if (!raw) return { ...DEFAULT_STATE };
-    const parsed = JSON.parse(raw);
+    // Drop the old `cart` key saved by earlier versions of the site.
+    const { cart, ...parsed } = JSON.parse(raw);
     return { ...DEFAULT_STATE, ...parsed };
   } catch {
     return { ...DEFAULT_STATE };
@@ -65,96 +64,86 @@ export function toggleTheme() {
   setTheme(state.theme === "dark" ? "light" : "dark");
 }
 
-/**
- * Add a denomination to the cart. If the same product + denomination already
- * exists, increment its quantity instead of duplicating the line.
- */
-export function addToCart(item) {
-  const existing = state.cart.find(
-    (line) =>
-      line.productId === item.productId &&
-      line.denominationAmount === item.denominationAmount &&
-      JSON.stringify(line.fields || {}) === JSON.stringify(item.fields || {}),
-  );
-  if (existing) {
-    existing.quantity += item.quantity || 1;
-  } else {
-    state.cart.push({
-      id: uid(),
-      productId: item.productId,
-      productName: item.productName,
-      productIcon: item.productIcon,
-      denominationAmount: item.denominationAmount,
-      denominationLabel: item.denominationLabel,
-      unitPrice: Number(item.unitPrice),
-      quantity: item.quantity || 1,
-      fields: item.fields || {},
-    });
-  }
-  notify();
-}
-
-export function removeFromCart(lineId) {
-  state.cart = state.cart.filter((line) => line.id !== lineId);
-  notify();
-}
-
-export function updateQuantity(lineId, quantity) {
-  const line = state.cart.find((l) => l.id === lineId);
-  if (!line) return;
-  line.quantity = Math.max(1, Number(quantity) || 1);
-  notify();
-}
-
-export function clearCart() {
-  state.cart = [];
-  notify();
-}
-
-export function cartSubtotal() {
-  return state.cart.reduce((sum, line) => sum + line.unitPrice * line.quantity, 0);
-}
-
-export function cartCount() {
-  return state.cart.reduce((sum, line) => sum + line.quantity, 0);
-}
-
 const FEE_RATE = 0.02; // 2% service fee
 
-export function cartTotals() {
-  const subtotal = cartSubtotal();
+/** Subtotal, service fee and total for any list of line items. */
+export function totalsFor(items) {
+  const subtotal = items.reduce((sum, line) => sum + line.unitPrice * line.quantity, 0);
   const fee = subtotal * FEE_RATE;
-  const total = subtotal + fee;
-  return { subtotal, fee, total };
+  return { subtotal, fee, total: subtotal + fee };
 }
 
-export function setLastCheckout(payload) {
-  state.lastCheckout = payload;
+/** Begin a payment for the given items. */
+export function startCheckout({ items, contact = {} }) {
+  state.lastCheckout = {
+    txnId: txnId(),
+    items: items.map((line) => ({ ...line })),
+    contact,
+    paymentMethodId: "khqr",
+  };
   notify();
+  return state.lastCheckout;
+}
+
+/** Build an order line item. */
+export function lineItem(item) {
+  return {
+    id: uid(),
+    productId: item.productId,
+    productName: item.productName,
+    productIcon: item.productIcon,
+    denominationAmount: item.denominationAmount,
+    denominationLabel: item.denominationLabel,
+    unitPrice: Number(item.unitPrice),
+    quantity: item.quantity || 1,
+    fields: item.fields || {},
+    playerName: item.playerName || "",
+  };
 }
 
 /**
- * Finalize an order: snapshot cart + fields + totals, push to history,
- * clear the cart. Returns the saved order.
+ * Finalize the current checkout: snapshot items + totals into history.
+ * Returns the saved order.
  */
-export function placeOrder({ paymentMethodId, contact }) {
-  const { subtotal, fee, total } = cartTotals();
+export function placeOrder() {
+  const session = state.lastCheckout;
+  const items = session.items;
   const order = {
-    id: state.lastCheckout?.txnId || `TXN-${Date.now()}`,
+    id: session.txnId,
     createdAt: Date.now(),
-    items: state.cart.map((line) => ({ ...line })),
-    subtotal,
-    fee,
-    total,
-    paymentMethodId,
-    contact,
+    items: items.map((line) => ({ ...line })),
+    ...totalsFor(items),
+    paymentMethodId: session.paymentMethodId,
+    contact: session.contact,
     status: "success",
   };
   state.orders.unshift(order);
-  state.cart = [];
   state.lastCheckout = null;
   notify();
+  keepHistory();
   return order;
+}
+
+/**
+ * Ask the browser to treat our saved data (order history) as important so it
+ * isn't cleared automatically when the phone runs low on space. Chrome and
+ * Safari decide silently; it's a no-op where unsupported.
+ */
+function keepHistory() {
+  try {
+    navigator.storage?.persist?.().catch(() => {});
+  } catch {
+    /* ignore */
+  }
+}
+
+/** Account fields (Player ID, Zone ID…) used in the latest order for a game, or null. */
+export function lastAccountFor(productId) {
+  for (const order of state.orders) {
+    const line = order.items.find((l) => l.productId === productId);
+    if (line && line.fields) return line.fields;
+  }
+  return null;
 }
 
 export function getOrderById(id) {

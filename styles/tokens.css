@@ -1,12 +1,20 @@
+/* ── Cyberpunk Gaming Design Tokens ─────────────────── */
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@400;500;600;700&display=swap');
+
 :root {
-  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Orbitron", "Kantumruy Pro", system-ui, sans-serif;
+  --font-sans: "Inter", "Kantumruy Pro", "Rajdhani", system-ui, sans-serif;
+  --font-khmer: "Kantumruy Pro", "Noto Sans Khmer", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   --radius-xs: 4px;
   --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 18px;
-  --radius-xl: 28px;
+  --radius-md: 8px;
+  --radius-lg: 8px;
+  --radius-xl: 14px;
+  --radius-2xl: 18px;
+  --radius-3xl: 22px;
   --radius-full: 9999px;
 
   --space-1: 4px;
@@ -20,69 +28,132 @@
   --space-12: 48px;
   --space-16: 64px;
 
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2), 0 1px 1px rgba(0, 0, 0, 0.1);
-  --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.18);
-  --shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.28);
-
   --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
   --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 
-  --max-width: 1200px;
-
-  --grad-primary: linear-gradient(135deg, #7c5cff 0%, #00d4ff 100%);
-  --grad-card: linear-gradient(135deg, rgba(124, 92, 255, 0.15), rgba(0, 212, 255, 0.08));
-  --grad-hero: radial-gradient(1200px 400px at 50% -20%, rgba(124, 92, 255, 0.35), transparent 60%),
-    radial-gradient(900px 300px at 80% 10%, rgba(0, 212, 255, 0.25), transparent 70%);
+  --max-width: 1240px;
 }
+
+/* ── Dark Cyberpunk Theme (default) ──────────────────── */
 
 [data-theme="dark"] {
   color-scheme: dark;
 
-  --bg: #0b0f1a;
-  --bg-elev: #121728;
-  --bg-elev-2: #1a2138;
-  --surface: rgba(255, 255, 255, 0.04);
-  --surface-hover: rgba(255, 255, 255, 0.07);
-  --border: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.16);
+  /* Core palette — oklch */
+  --bg: oklch(0.16 0.04 280);
+  --bg-elev: oklch(0.20 0.04 280);
+  --bg-elev-2: oklch(0.24 0.04 280);
 
-  --text: #e8ecf5;
-  --text-muted: #9aa3b8;
-  --text-dim: #6b7390;
+  /* Translucent glass surfaces */
+  --surface: rgba(120, 80, 200, 0.08);
+  --surface-hover: rgba(120, 80, 200, 0.14);
+  --glass: rgba(30, 15, 60, 0.55);
+  --glass-strong: rgba(30, 15, 60, 0.75);
+  --glass-card: rgba(25, 10, 55, 0.60);
 
-  --primary: #8b6dff;
-  --primary-hover: #a48bff;
-  --accent: #00d4ff;
+  --border: rgba(180, 120, 255, 0.12);
+  --border-strong: rgba(180, 120, 255, 0.25);
+  --border-neon: rgba(255, 60, 180, 0.5);
+  --border-hover: rgba(255, 60, 180, 0.6);
+
+  /* Text */
+  --text: #f0e8ff;
+  --text-muted: #a89cc8;
+  --text-dim: #6e5f8a;
+
+  /* Feature colors */
+  --primary: oklch(0.72 0.25 330);
+  --primary-hover: oklch(0.78 0.22 330);
+  --primary-raw: 255, 60, 180;
+
+  --accent: oklch(0.78 0.22 200);
+  --accent-raw: 0, 210, 255;
+
+  --neon-lime: oklch(0.82 0.24 130);
+  --neon-lime-raw: 130, 255, 50;
+
   --success: #22c55e;
   --warning: #f59e0b;
   --danger: #ef4444;
-
   --on-primary: #ffffff;
-  --focus-ring: 0 0 0 3px rgba(139, 109, 255, 0.45);
+
+  /* Shadows with neon */
+  --shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.4);
+  --shadow-neon: 0 0 20px rgba(var(--primary-raw), 0.35), 0 0 60px rgba(var(--accent-raw), 0.15);
+  --shadow-neon-strong: 0 0 30px rgba(var(--primary-raw), 0.5), 0 0 80px rgba(var(--accent-raw), 0.25);
+  --shadow-neon-hover: 0 0 30px rgba(var(--primary-raw), 0.5), 0 0 60px rgba(var(--accent-raw), 0.2);
+  --shadow-card-hover: 0 12px 40px rgba(0, 0, 0, 0.5), 0 0 30px rgba(var(--primary-raw), 0.2), 0 0 60px rgba(var(--accent-raw), 0.1);
+
+  --focus-ring: 0 0 0 3px rgba(var(--primary-raw), 0.45);
+
+  /* Gradients */
+  --grad-primary: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+  --grad-primary-reverse: linear-gradient(315deg, var(--primary) 0%, var(--accent) 100%);
+  --grad-hero: radial-gradient(900px 600px at 30% 20%, rgba(var(--primary-raw), 0.25), transparent 60%),
+    radial-gradient(700px 500px at 70% 30%, rgba(var(--accent-raw), 0.15), transparent 60%),
+    radial-gradient(500px 400px at 50% 60%, rgba(var(--neon-lime-raw), 0.06), transparent 60%);
+  --grad-card: linear-gradient(135deg, rgba(var(--primary-raw), 0.12), rgba(var(--accent-raw), 0.06));
+  --grad-glow: linear-gradient(135deg, rgba(var(--primary-raw), 0.2), rgba(var(--accent-raw), 0.1), rgba(var(--neon-lime-raw), 0.05));
+  --grad-glass: linear-gradient(135deg, rgba(var(--primary-raw), 0.08), rgba(var(--accent-raw), 0.04));
 }
+
+/* ── Light Theme ─────────────────────────────────────── */
 
 [data-theme="light"] {
   color-scheme: light;
 
-  --bg: #f6f7fb;
+  --bg: #f0ecf8;
   --bg-elev: #ffffff;
   --bg-elev-2: #ffffff;
-  --surface: rgba(15, 23, 42, 0.04);
-  --surface-hover: rgba(15, 23, 42, 0.07);
-  --border: rgba(15, 23, 42, 0.1);
-  --border-strong: rgba(15, 23, 42, 0.18);
 
-  --text: #0f172a;
-  --text-muted: #475569;
-  --text-dim: #6b7280;
+  --surface: rgba(100, 60, 180, 0.06);
+  --surface-hover: rgba(100, 60, 180, 0.1);
+  --glass: rgba(255, 255, 255, 0.7);
+  --glass-strong: rgba(255, 255, 255, 0.85);
+  --glass-card: rgba(255, 255, 255, 0.6);
 
-  --primary: #6d4cff;
-  --primary-hover: #5836f0;
-  --accent: #0ea5b7;
+  --border: rgba(100, 60, 180, 0.12);
+  --border-strong: rgba(100, 60, 180, 0.22);
+  --border-neon: rgba(200, 40, 140, 0.4);
+  --border-hover: rgba(200, 40, 140, 0.5);
+
+  --text: #1a0e30;
+  --text-muted: #5c4b78;
+  --text-dim: #8a7aa0;
+
+  --primary: oklch(0.58 0.25 330);
+  --primary-hover: oklch(0.52 0.25 330);
+  --primary-raw: 200, 30, 140;
+
+  --accent: oklch(0.55 0.22 200);
+  --accent-raw: 0, 140, 180;
+
+  --neon-lime: oklch(0.55 0.24 130);
+  --neon-lime-raw: 80, 160, 30;
+
   --success: #16a34a;
   --warning: #d97706;
   --danger: #dc2626;
-
   --on-primary: #ffffff;
-  --focus-ring: 0 0 0 3px rgba(109, 76, 255, 0.35);
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.12);
+  --shadow-neon: 0 0 16px rgba(var(--primary-raw), 0.2), 0 0 40px rgba(var(--accent-raw), 0.08);
+  --shadow-neon-strong: 0 0 24px rgba(var(--primary-raw), 0.3), 0 0 60px rgba(var(--accent-raw), 0.12);
+  --shadow-neon-hover: 0 0 20px rgba(var(--primary-raw), 0.25), 0 0 50px rgba(var(--accent-raw), 0.1);
+  --shadow-card-hover: 0 12px 40px rgba(0, 0, 0, 0.15), 0 0 20px rgba(var(--primary-raw), 0.1);
+
+  --focus-ring: 0 0 0 3px rgba(var(--primary-raw), 0.35);
+
+  --grad-primary: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+  --grad-primary-reverse: linear-gradient(315deg, var(--primary) 0%, var(--accent) 100%);
+  --grad-hero: radial-gradient(800px 400px at 30% 20%, rgba(var(--primary-raw), 0.12), transparent 60%),
+    radial-gradient(600px 400px at 70% 30%, rgba(var(--accent-raw), 0.08), transparent 60%);
+  --grad-card: linear-gradient(135deg, rgba(var(--primary-raw), 0.06), rgba(var(--accent-raw), 0.03));
+  --grad-glow: linear-gradient(135deg, rgba(var(--primary-raw), 0.1), rgba(var(--accent-raw), 0.05));
+  --grad-glass: linear-gradient(135deg, rgba(var(--primary-raw), 0.04), rgba(var(--accent-raw), 0.02));
 }

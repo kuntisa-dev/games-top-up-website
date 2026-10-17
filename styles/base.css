@@ -22,16 +22,77 @@ html {
 body {
   font-family: var(--font-sans);
   font-size: 16px;
+  font-weight: 500;
   line-height: 1.55;
   color: var(--text);
   background-color: var(--bg);
   background-image: var(--grad-hero);
   background-repeat: no-repeat;
-  background-size: 100% 720px;
+  background-size: 100% 900px;
   background-position: 0 0;
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* ── Neon grid overlay ───────────────────────────────── */
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(180, 120, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(180, 120, 255, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Floating neon orbs ──────────────────────────────── */
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(130deg, transparent 0 34%, rgba(var(--accent-raw), 0.06) 34.2%, transparent 34.6%),
+    linear-gradient(24deg, transparent 0 68%, rgba(var(--primary-raw), 0.05) 68.2%, transparent 68.7%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ── Custom cyberpunk scrollbar ──────────────────────── */
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(var(--primary-raw), 0.3);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
+
+/* ── Selection ───────────────────────────────────────── */
+
+::selection {
+  background: rgba(var(--primary-raw), 0.3);
+  color: var(--text);
 }
 
 img,
@@ -65,8 +126,11 @@ h2,
 h3,
 h4 {
   margin: 0;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 p {
@@ -90,6 +154,8 @@ ul {
   max-width: var(--max-width);
   margin: 0 auto;
   padding-inline: var(--space-5);
+  position: relative;
+  z-index: 1;
 }
 
 .muted {
@@ -131,6 +197,126 @@ ul {
   border: 0;
 }
 
+/* ── Scroll-reveal animation (fade-up) ──────────────── */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger children cards — 60–80ms per item */
+.reveal-stagger > * {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out);
+}
+
+.reveal-stagger.is-visible > *:nth-child(1) { transition-delay: 0.06s; opacity: 1; transform: translateY(0); }
+.reveal-stagger.is-visible > *:nth-child(2) { transition-delay: 0.13s; opacity: 1; transform: translateY(0); }
+.reveal-stagger.is-visible > *:nth-child(3) { transition-delay: 0.20s; opacity: 1; transform: translateY(0); }
+.reveal-stagger.is-visible > *:nth-child(4) { transition-delay: 0.27s; opacity: 1; transform: translateY(0); }
+.reveal-stagger.is-visible > *:nth-child(5) { transition-delay: 0.34s; opacity: 1; transform: translateY(0); }
+.reveal-stagger.is-visible > *:nth-child(6) { transition-delay: 0.41s; opacity: 1; transform: translateY(0); }
+.reveal-stagger.is-visible > *:nth-child(7) { transition-delay: 0.48s; opacity: 1; transform: translateY(0); }
+.reveal-stagger.is-visible > *:nth-child(8) { transition-delay: 0.55s; opacity: 1; transform: translateY(0); }
+.reveal-stagger.is-visible > *:nth-child(n+9) { transition-delay: 0.62s; opacity: 1; transform: translateY(0); }
+
+/* ── Gradient text utility ───────────────────────────── */
+
+.gradient-text {
+  background: var(--grad-primary);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ── Entrance animation ──────────────────────────────── */
+
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-in {
+  animation: fade-in-up 0.6s var(--ease-out) both;
+}
+
+/* ── Float animation — hero image / floating chips ──── */
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+
+.anim-float {
+  animation: float 5s ease-in-out infinite;
+}
+
+/* ── Glow pulse — CTA buttons ────────────────────────── */
+
+@keyframes glow-pulse {
+  0%, 100% {
+    box-shadow: 0 8px 24px rgba(var(--primary-raw), 0.3),
+                0 0 40px rgba(var(--accent-raw), 0.1);
+  }
+  50% {
+    box-shadow: 0 8px 32px rgba(var(--primary-raw), 0.55),
+                0 0 60px rgba(var(--accent-raw), 0.2),
+                0 0 90px rgba(var(--primary-raw), 0.1);
+  }
+}
+
+.anim-glow-pulse {
+  animation: glow-pulse 3s ease-in-out infinite;
+}
+
+/* ── Shimmer — diagonal light sweep ──────────────────── */
+
+@keyframes shimmer {
+  0% { transform: translateX(-150%) rotate(15deg); }
+  100% { transform: translateX(350%) rotate(15deg); }
+}
+
+/* ── Marquee — horizontal infinite scroll ────────────── */
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ── Hover lift — cards ──────────────────────────────── */
+
+.hover-lift {
+  transition: transform 300ms var(--ease-out), box-shadow 300ms var(--ease-out), border-color 300ms var(--ease-out);
+}
+
+.hover-lift:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+/* ── Image zoom on card hover ────────────────────────── */
+
+.zoom-on-hover {
+  overflow: hidden;
+}
+
+.zoom-on-hover img,
+.zoom-on-hover .zoom-target {
+  transition: transform 500ms var(--ease-out);
+}
+
+.zoom-on-hover:hover img,
+.zoom-on-hover:hover .zoom-target {
+  transform: scale(1.10);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -139,5 +325,15 @@ ul {
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  .reveal-stagger > * {
+    opacity: 1;
+    transform: none;
   }
 }

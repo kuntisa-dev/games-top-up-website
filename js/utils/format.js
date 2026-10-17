@@ -9,6 +9,14 @@ export function money(value) {
   return USD.format(Number(value) || 0);
 }
 
+const KHR_PER_USD = 4100; // fixed demo rate
+const KHR = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
+
+/** Approximate a USD amount in riel, rounded to 100 like Cambodian cash prices. */
+export function riel(usd) {
+  return `${KHR.format(Math.round((Number(usd) * KHR_PER_USD) / 100) * 100)} KHR`;
+}
+
 /** Format a relative date (e.g. "3 minutes ago"). */
 export function timeAgo(timestamp) {
   const diff = Date.now() - timestamp;
@@ -30,8 +38,3 @@ export function longDate(timestamp) {
   });
 }
 
-/** Truncate a string with ellipsis. */
-export function truncate(str, length = 40) {
-  if (!str) return "";
-  return str.length > length ? str.slice(0, length - 1) + "…" : str;
-}

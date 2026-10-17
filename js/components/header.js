@@ -1,6 +1,7 @@
 import { $, $$ } from "../utils/dom.js";
 import { toggleTheme } from "../store.js";
 import { currentPath } from "../router.js";
+import { TELEGRAM_URL } from "../config.js";
 
 export function setupHeader() {
   $("#theme-toggle")?.addEventListener("click", toggleTheme);
@@ -21,13 +22,17 @@ export function setupHeader() {
     });
   }
 
+  for (const link of $$("[data-telegram]")) link.href = TELEGRAM_URL;
+
   const yearEl = $("#footer-year");
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 }
 
 export function updateActiveNav() {
   const path = currentPath();
-  for (const link of $$(".site-nav a")) {
+  // Page type on <body> lets CSS adapt per page (e.g. hide the tab bar where the Pay bar sits).
+  document.body.dataset.route = path.split("/")[1] || "home";
+  for (const link of $$(".site-nav a, .tab-bar a")) {
     const key = link.getAttribute("data-nav");
     const href = link.getAttribute("href") || "";
     let isActive = false;
