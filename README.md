@@ -4,7 +4,25 @@ A polished **game top-up website** built with **vanilla HTML, CSS, and JavaScrip
 
 > Built as a web development course assignment to demonstrate fluency with modern HTML, CSS, and JavaScript without leaning on any framework.
 
-## Live demo
+### 🌐 Live website: **[tisaa-no-smoke.github.io/tisa-topup](https://tisaa-no-smoke.github.io/tisa-topup/)**
+
+💬 Contact on Telegram: [@kuntisa12](https://t.me/kuntisa12) · 📦 Source: [github.com/Tisaa-no-smoke/tisa-topup](https://github.com/Tisaa-no-smoke/tisa-topup)
+
+## Screenshots
+
+**Desktop**
+
+| Home | Game page |
+|---|---|
+| ![Home page on desktop](docs/screenshots/desktop-home.jpg) | ![Game page on desktop](docs/screenshots/desktop-game.jpg) |
+
+**Mobile**
+
+| Home | Game page | KHQR payment | Receipt |
+|---|---|---|---|
+| ![Home page on mobile](docs/screenshots/mobile-home.jpg) | ![Game page on mobile](docs/screenshots/mobile-game.jpg) | ![KHQR payment on mobile](docs/screenshots/mobile-pay.jpg) | ![Receipt on mobile](docs/screenshots/mobile-receipt.jpg) |
+
+## Run it locally
 
 Open `index.html` directly in a modern browser, or run a local static server:
 
@@ -54,6 +72,7 @@ Each product defines its own form fields with regex-based validation (e.g. Mobil
 ```
 topup-website/
 ├── index.html
+├── docs/screenshots/      # README screenshots
 ├── images/               # game art, currency + pass pictures, logo, payment logos
 ├── styles/
 │   ├── tokens.css        # design tokens, colors, spacing, shadows
