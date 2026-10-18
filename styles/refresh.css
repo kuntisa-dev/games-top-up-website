@@ -1582,6 +1582,7 @@ body::before {
 
 .catalog-chip {
   display: inline-flex;
+  flex: 0 0 auto; /* never squeeze a pill narrower than its label (iPhone Safari) */
   align-items: center;
   gap: 6px;
   padding: 7px 14px;
@@ -1596,6 +1597,7 @@ body::before {
 }
 
 .catalog-chip .icon {
+  flex: 0 0 auto;
   color: var(--accent);
 }
 
