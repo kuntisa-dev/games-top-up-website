@@ -1,12 +1,14 @@
-# Tisa TopUp — Game Credits Store
+# Games Top-up Website
+
+**Tisa TopUp** — a game credits store
 
 A polished **game top-up website** built with **vanilla HTML, CSS, and JavaScript** — no frameworks, no build step, no backend. Demo / student project: all payments are simulated and orders are stored locally on the device.
 
 > Built as a web development course assignment to demonstrate fluency with modern HTML, CSS, and JavaScript without leaning on any framework.
 
-### 🌐 Live website: **[tisaa-no-smoke.github.io/tisa-topup](https://tisaa-no-smoke.github.io/tisa-topup/)**
+### 🌐 Live website: **[tisaa-no-smoke.github.io/games-top-up-website](https://tisaa-no-smoke.github.io/games-top-up-website/)**
 
-💬 Contact on Telegram: [@kuntisa12](https://t.me/kuntisa12) · 📦 Source: [github.com/Tisaa-no-smoke/tisa-topup](https://github.com/Tisaa-no-smoke/tisa-topup)
+💬 Contact on Telegram: [@kuntisa12](https://t.me/kuntisa12) · 📦 Source: [github.com/Tisaa-no-smoke/games-top-up-website](https://github.com/Tisaa-no-smoke/games-top-up-website)
 
 ## Screenshots
 
