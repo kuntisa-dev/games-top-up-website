@@ -8,7 +8,7 @@ A polished **game top-up website** built with **vanilla HTML, CSS, and JavaScrip
 
 ### 🌐 Live website: **[tisaa-no-smoke.github.io/games-top-up-website](https://tisaa-no-smoke.github.io/games-top-up-website/)**
 
-💬 Contact on Telegram: [@kuntisa12](https://t.me/kuntisa12) · 📦 Source: [github.com/Tisaa-no-smoke/games-top-up-website](https://github.com/Tisaa-no-smoke/games-top-up-website)
+💬 Contact on Telegram: [@kuntisa12](https://t.me/kuntisa12) · 📦 Source: [github.com/Tisaa-no-smoke/games-top-up-website](https://github.com/Tisaa-no-smoke/games-top-up-website) · [Sao Kuntisa’s portfolio](https://www.saokuntisa.com/)
 
 ## Screenshots
 
